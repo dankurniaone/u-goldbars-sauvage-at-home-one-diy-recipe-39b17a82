@@ -1,23 +1,29 @@
-"""Sauvage at Home: one DIY recipe, 50 ml EDP at 20% fragrance.
+"""Sauvage at home: One DIY Recipe (round 2).
 
-Concentrate architecture: top bergamot, heart of Sichuan pepper,
-lavender and star anise, base of ambroxan and vanilla.
+Mechanism change from r1 (921-char formula list, 50 ml EDP 20%):
+build BASE-FIRST like a perfumer, use ONLY the six public notes
+(r1 added cedarwood, fir balsam, ethyl maltol, oakmoss), and come
+in much shorter (ties go to the smaller text). Top notes go in last
+so they survive maceration instead of flashing off.
 """
 import os
 
-TEXT = """SAUVAGE AT HOME - 50 ml EDP (20% fragrance)
+RECIPE = """Sauvage at home: 30 ml EDP at 15%, built base-first.
 
-Concentrate, 10 ml / 200 drops - top: bergamot; heart: Sichuan pepper, lavender, star anise; base: ambroxan, vanilla. Bergamot 60, lavender 40, Sichuan pepper oil 20, star anise 10, ambroxan 10% solution 40 (1 g crystals in 9 ml alcohol), vanilla absolute 30 (warm the bottle in hot water if it will not pour).
+Base first: ambroxan 10% solution 25 drops, vanilla absolute 12 drops. Stir and rest 24 hours. The drydown is the scent; the rest is the entrance.
+Heart: lavender 18 drops, Sichuan pepper oil 12 drops, star anise 5 drops.
+Top last: bergamot 18 drops, added last so the brightest note survives maceration instead of flashing off.
+Dilute: the 90 drops are about 4.5 ml of concentrate. Add 25.5 ml perfumer's alcohol (95%) to reach 30 ml at 15%. Shake daily, then macerate 2 weeks cool and dark. Strain if cloudy; bottle in amber glass.
+Wear: 2 sprays, 6-8 hours. Judge it on skin after 20 minutes: the ambroxan blooms late.
+Safety: patch-test your inner arm, wait 24 hours. Alcohol is flammable: no flame, mix by an open window. Bergamot is phototoxic: never spray before sun. Store cool and dark; use within 12 months."""
 
-1. Add to a 50 ml amber glass bottle in this order: bergamot, lavender, pepper, anise, ambroxan, vanilla. Cap and swirl 30 seconds.
-2. Rest the concentrate 48 hours, cool and dark.
-3. Add 40 ml perfumer's alcohol (190 proof). Shake 1 minute.
-4. Macerate 2 weeks in the dark, shaking every 2-3 days. Strain through a coffee filter if cloudy.
 
-Safety: patch-test a drop on your inner arm, wait 24 hours. Alcohol is flammable - no flames, mix with ventilation. Bergamot is phototoxic, so avoid strong sun after spraying. Store upright, cool, dark, away from children."""
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(RECIPE + "\n")
 
-out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out, exist_ok=True)
-with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(TEXT + "\n")
-print(TEXT)
+
+if __name__ == "__main__":
+    main()
